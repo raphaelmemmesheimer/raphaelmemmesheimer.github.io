@@ -1,0 +1,59 @@
+/* News list: compact vertical timeline - accent line with a dot per item,
+   transparent rows, date in a fixed accent column.
+   Loaded after common.css; overrides only .news-list / .older-news rules. */
+.news-list {
+  position: relative;
+  margin: 20px 0 20px 6px;
+  padding: 0 0 0 24px;
+}
+.news-list::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  opacity: 0.55;
+}
+.news-list li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 18px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+.news-list li:last-child { padding-bottom: 4px; }
+.news-list li::before {
+  content: "";
+  position: absolute;
+  left: -23px; /* dot center (left+5px) lands on the line center (5px + 1px) in ul coords */
+  top: 0.42em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-sizing: border-box;
+}
+.news-list li b {
+  display: inline-block;
+  min-width: 4.8em;
+  margin-right: 8px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.older-news { margin-top: 4px; }
+.older-news > summary {
+  display: inline-block;
+  padding: 3px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 0.85em;
+}
+.older-news[open] > summary { margin-bottom: 14px; }
